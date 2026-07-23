@@ -1,6 +1,13 @@
 = Calculator
+:page-title: Calculator
+:page-nav-title: Calculator
+:toc: right
+:sectnums:
+:icons: font
 
-The Calculator application provides simple mathematical operations.
+The *Calculator* application provides fast and secure mathematical operations through REST APIs.
+
+TIP: This documentation is versioned. Use the version selector on the left to switch between releases.
 
 == Features
 
@@ -9,7 +16,70 @@ The Calculator application provides simple mathematical operations.
 * Multiplication
 * Division
 
-[[section-introduction]]
-== Introduction
-This application is a Calculator.
-For more details please refer to the link:{attachmentsdir}/Calculator.docx[UCD Document (click)]
+== Architecture
+
+[plantuml]
+....
+@startuml
+actor User
+User --> Calculator
+Calculator --> Database
+@enduml
+....
+
+NOTE: PlantUML rendering requires the appropriate extension or setup.
+
+== Supported Operations
+
+[%header,cols="2,3"]
+|===
+|Operation |Description
+
+|Addition
+|Adds two numbers
+
+|Subtraction
+|Subtracts one number from another
+
+|Multiplication
+|Multiplies two numbers
+
+|Division
+|Divides two numbers
+|===
+
+== REST Endpoint
+
+[source,http]
+----
+GET /api/v1/calculate?operation=add&a=10&b=5
+----
+
+.Response
+[source,json]
+----
+{
+  "result": 15
+}
+----
+
+== Authentication
+
+IMPORTANT: All endpoints require OAuth2 authentication.
+
+== Sequence of Events
+
+. User invokes REST API
+. Request is authenticated
+. Calculator performs the operation
+. Result is returned
+
+== Documentation
+
+Download the latest User Guide:
+
+link:{attachmentsdir}/Calculator.docx[Calculator UCD]
+
+== Related Projects
+
+* xref:notebook::index.adoc[Notebook]
