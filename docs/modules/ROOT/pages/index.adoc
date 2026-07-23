@@ -6,3 +6,5 @@ The Calculator application provides simple mathematical operations.
 
 * Addition
 * Subtraction
+* Multiplication
+* Division
